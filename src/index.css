@@ -2,47 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
 
 @layer base {
   :root {
-    --background: 0 0% 4%;
-    --foreground: 0 0% 95%;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 93%;
 
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 95%;
+    --card: 0 0% 9%;
+    --card-foreground: 0 0% 93%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 93%;
 
     --primary: 44 68% 46%;
-    --primary-foreground: 0 0% 4%;
+    --primary-foreground: 0 0% 6%;
 
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 93%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 0 0% 18%;
+    --muted-foreground: 0 0% 55%;
 
     --accent: 44 68% 46%;
-    --accent-foreground: 0 0% 4%;
+    --accent-foreground: 0 0% 6%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
+    --border: 0 0% 16%;
+    --input: 0 0% 16%;
     --ring: 44 68% 46%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     --gold: 44 68% 46%;
-    --gold-light: 44 68% 56%;
+    --gold-light: 44 60% 58%;
     --gold-dark: 44 68% 36%;
 
-    --surface-1: 0 0% 6%;
-    --surface-2: 0 0% 9%;
-    --surface-3: 0 0% 12%;
+    --surface-1: 0 0% 8%;
+    --surface-2: 0 0% 11%;
+    --surface-3: 0 0% 14%;
   }
 }
 
@@ -52,12 +52,8 @@
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
-  }
-
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
   }
 
   ::selection {
@@ -66,14 +62,17 @@
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 6px;
   }
   ::-webkit-scrollbar-track {
     background: hsl(var(--background));
   }
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--primary) / 0.4);
-    border-radius: 4px;
+    background: hsl(var(--primary) / 0.3);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.5);
   }
 }
 
@@ -87,42 +86,37 @@
     background-image: linear-gradient(135deg, hsl(var(--gold)), hsl(var(--gold-light)));
   }
 
-  .bg-gradient-dark {
-    background-image: linear-gradient(180deg, hsl(var(--surface-1)), hsl(var(--background)));
-  }
-
-  .animate-fade-in-up {
-    animation: fadeInUp 0.6s ease-out forwards;
-    opacity: 0;
-  }
-
-  .animate-fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
-    opacity: 0;
-  }
-
-  .animate-slide-in-left {
-    animation: slideInLeft 0.6s ease-out forwards;
-    opacity: 0;
-  }
-
-  .animate-slide-in-right {
-    animation: slideInRight 0.6s ease-out forwards;
-    opacity: 0;
-  }
-
-  .animate-scale-in {
-    animation: scaleIn 0.5s ease-out forwards;
-    opacity: 0;
+  .bg-gradient-gold-hover:hover {
+    background-image: linear-gradient(135deg, hsl(var(--gold-light)), hsl(var(--gold)));
   }
 
   .section-padding {
-    @apply py-20 md:py-28 px-4 md:px-8;
+    @apply py-20 md:py-28 px-5 md:px-8;
+  }
+
+  .section-label {
+    @apply text-primary font-semibold tracking-[0.2em] uppercase text-xs mb-3 block;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-foreground leading-tight;
+  }
+
+  .gold-line {
+    @apply w-16 h-0.5 bg-gradient-gold;
+  }
+
+  .card-base {
+    @apply bg-card border border-border rounded-xl p-7 transition-all duration-500;
+  }
+
+  .card-hover {
+    @apply hover:border-primary/40 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/5;
   }
 }
 
 @keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(40px); }
+  from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -131,27 +125,27 @@
   to { opacity: 1; }
 }
 
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-40px); }
+  from { opacity: 0; transform: translateX(-30px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes slideInRight {
-  from { opacity: 0; transform: translateX(40px); }
+  from { opacity: 0; transform: translateX(30px); }
   to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes scaleIn {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes pulse-gold {
   0%, 100% { box-shadow: 0 0 0 0 hsl(var(--gold) / 0.4); }
-  50% { box-shadow: 0 0 0 12px hsl(var(--gold) / 0); }
+  50% { box-shadow: 0 0 0 10px hsl(var(--gold) / 0); }
 }
 
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-8px); }
 }

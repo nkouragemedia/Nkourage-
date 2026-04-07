@@ -1,48 +1,50 @@
 import { navigationLinks } from "@/data/navigationData";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
-import { Mail, Phone, MapPin, Instagram, Twitter, Linkedin, Youtube } from "lucide-react";
 
 const Footer = () => {
   const { scrollToSection } = useSmoothScroll();
 
+  const exploreLinks = navigationLinks.slice(0, 5);
+  const connectLinks = [
+    { label: "Testimonials", href: "#testimonials" },
+    { label: "Contact", href: "#contact" },
+    { label: "Privacy Policy", href: "#" },
+    { label: "Terms of Service", href: "#" },
+  ];
+
+  const mantras = [
+    "From Prime-Time Stories to Digital Success",
+    "We Turn Attention into Impact",
+    "Built on Experience. Driven by Creativity.",
+  ];
+
   return (
     <footer className="bg-surface-1 border-t border-border">
-      <div className="container mx-auto py-16 px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div className="max-w-7xl mx-auto py-16 px-5 md:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
           {/* Brand */}
           <div>
-            <h3 className="font-serif text-2xl font-bold mb-4">
-              <span className="text-gradient-gold">NK</span>ourage
-            </h3>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-              A creative media agency dedicated to bringing your brand's vision to life through innovative design, compelling storytelling, and strategic marketing.
-            </p>
-            <div className="flex gap-4">
-              {[Instagram, Twitter, Linkedin, Youtube].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center text-muted-foreground hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-                >
-                  <Icon size={18} />
-                </a>
-              ))}
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-7 h-7 rounded-lg bg-gradient-gold flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-xs">N</span>
+              </div>
+              <span className="font-bold text-lg text-gradient-gold">NKOURAGE</span>
             </div>
+            <p className="text-muted-foreground text-sm">
+              Encouraging Brands to Be Iconic.
+            </p>
           </div>
 
-          {/* Quick Links */}
+          {/* Explore */}
           <div>
-            <h4 className="font-serif text-lg font-semibold text-foreground mb-4">Quick Links</h4>
-            <nav className="flex flex-col gap-3">
-              {navigationLinks.map((link) => (
+            <h4 className="font-semibold text-foreground text-sm mb-4">Explore</h4>
+            <nav className="flex flex-col gap-2.5">
+              {exploreLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(link.href.replace("#", ""));
-                  }}
-                  className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                  onClick={(e) => { e.preventDefault(); scrollToSection(link.href.replace("#", "")); }}
+                  className="text-muted-foreground text-sm hover:text-primary transition-colors"
                 >
                   {link.label}
                 </a>
@@ -50,29 +52,45 @@ const Footer = () => {
             </nav>
           </div>
 
-          {/* Contact Info */}
+          {/* Connect */}
           <div>
-            <h4 className="font-serif text-lg font-semibold text-foreground mb-4">Contact</h4>
-            <div className="flex flex-col gap-4">
-              <a href="mailto:nkouragemedia@gmail.com" className="flex items-center gap-3 text-sm text-muted-foreground hover:text-primary transition-colors">
-                <Mail size={16} className="text-primary" />
-                nkouragemedia@gmail.com
-              </a>
-              <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <Phone size={16} className="text-primary" />
-                +1 (555) 123-4567
-              </div>
-              <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                <MapPin size={16} className="text-primary" />
-                Creative District, CA
-              </div>
+            <h4 className="font-semibold text-foreground text-sm mb-4">Connect</h4>
+            <nav className="flex flex-col gap-2.5">
+              {connectLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => {
+                    if (link.href.startsWith("#") && link.href !== "#") {
+                      e.preventDefault();
+                      scrollToSection(link.href.replace("#", ""));
+                    }
+                  }}
+                  className="text-muted-foreground text-sm hover:text-primary transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          {/* Mantra */}
+          <div>
+            <h4 className="font-semibold text-foreground text-sm mb-4">Our Mantra</h4>
+            <div className="space-y-2.5">
+              {mantras.map((m) => (
+                <p key={m} className="text-muted-foreground text-sm">{m}</p>
+              ))}
             </div>
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-border text-center">
-          <p className="text-sm text-muted-foreground">
-            © {new Date().getFullYear()} NKourage Media. All rights reserved.
+        <div className="pt-8 border-t border-border text-center space-y-1">
+          <p className="text-muted-foreground text-xs">
+            © {new Date().getFullYear()} NKOURAGE MEDIA. All rights reserved. Made with passion.
+          </p>
+          <p className="text-muted-foreground/60 text-xs">
+            From Prime-Time Stories to Digital Success.
           </p>
         </div>
       </div>
