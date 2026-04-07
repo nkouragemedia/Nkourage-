@@ -12,61 +12,56 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-
       const sections = navigationLinks.map((link) => link.href.replace("#", ""));
-      for (const section of sections.reverse()) {
+      let current = "home";
+      for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
           const rect = el.getBoundingClientRect();
-          if (rect.top <= 100) {
-            setActiveSection(section);
-            break;
-          }
+          if (rect.top <= 100) current = section;
         }
       }
+      setActiveSection(current);
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const handleNavClick = (href: string) => {
-    const id = href.replace("#", "");
-    scrollToSection(id);
+    scrollToSection(href.replace("#", ""));
     setIsMobileMenuOpen(false);
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-lg"
-          : "bg-transparent"
+          ? "bg-background/95 backdrop-blur-xl border-b border-border/50 py-3"
+          : "bg-transparent py-5"
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between py-4">
+      <div className="max-w-7xl mx-auto flex items-center justify-between px-5 md:px-8">
         <a
           href="#home"
           onClick={(e) => { e.preventDefault(); handleNavClick("#home"); }}
-          className={`font-serif font-bold transition-all duration-300 ${
-            isScrolled ? "text-2xl" : "text-3xl"
-          }`}
+          className="flex items-center gap-2"
         >
-          <span className="text-gradient-gold">NK</span>
-          <span className="text-foreground">ourage</span>
+          <div className="w-8 h-8 rounded-lg bg-gradient-gold flex items-center justify-center">
+            <span className="text-primary-foreground font-bold text-sm">N</span>
+          </div>
+          <span className={`font-bold transition-all duration-300 ${isScrolled ? "text-lg" : "text-xl"}`}>
+            <span className="text-gradient-gold">NKOURAGE</span>
+          </span>
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-7">
           {navigationLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-              className={`text-sm font-medium tracking-wide uppercase transition-colors duration-200 hover:text-primary ${
-                activeSection === link.href.replace("#", "")
-                  ? "text-primary"
-                  : "text-muted-foreground"
+              className={`text-xs font-medium tracking-widest uppercase transition-colors duration-200 hover:text-primary ${
+                activeSection === link.href.replace("#", "") ? "text-primary" : "text-muted-foreground"
               }`}
             >
               {link.label}
@@ -74,32 +69,29 @@ const Header = () => {
           ))}
         </nav>
 
-        {/* Mobile Menu Toggle */}
         <button
-          className="md:hidden text-foreground p-2"
+          className="lg:hidden text-foreground p-2"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
         >
-          {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ${
-          isMobileMenuOpen ? "max-h-96 border-b border-border" : "max-h-0"
-        } bg-background/98 backdrop-blur-md`}
+        className={`lg:hidden overflow-hidden transition-all duration-400 ${
+          isMobileMenuOpen ? "max-h-[400px] border-b border-border/50" : "max-h-0"
+        } bg-background/98 backdrop-blur-xl`}
       >
-        <nav className="container mx-auto py-4 flex flex-col gap-4">
+        <nav className="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1">
           {navigationLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-              className={`text-sm font-medium tracking-wide uppercase py-2 transition-colors hover:text-primary ${
-                activeSection === link.href.replace("#", "")
-                  ? "text-primary"
-                  : "text-muted-foreground"
+              className={`text-xs font-medium tracking-widest uppercase py-3 px-3 rounded-lg transition-all hover:bg-secondary hover:text-primary ${
+                activeSection === link.href.replace("#", "") ? "text-primary bg-secondary" : "text-muted-foreground"
               }`}
             >
               {link.label}
