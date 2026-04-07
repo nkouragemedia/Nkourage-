@@ -8,23 +8,23 @@ const TestimonialCard = ({ testimonial, index }: { testimonial: typeof testimoni
   return (
     <div
       ref={ref}
-      className={`bg-card border border-border rounded-lg p-8 transition-all duration-500 hover:border-primary/30 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+      className={`card-base card-hover transition-all duration-500 ${
+        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}
-      style={{ transitionDelay: `${index * 150}ms` }}
+      style={{ transitionDelay: `${index * 120}ms` }}
     >
-      <Quote className="text-primary/30 mb-4" size={32} />
-      <p className="text-muted-foreground leading-relaxed mb-6 italic">"{testimonial.text}"</p>
-      <div className="flex gap-1 mb-4">
+      <Quote className="text-primary/25 mb-4" size={28} />
+      <p className="text-muted-foreground leading-relaxed mb-6 text-sm italic">"{testimonial.text}"</p>
+      <div className="flex gap-0.5 mb-4">
         {[...Array(5)].map((_, i) => (
-          <Star key={i} size={14} className="fill-primary text-primary" />
+          <Star key={i} size={13} className="fill-primary text-primary" />
         ))}
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 pt-4 border-t border-border">
         <img
           src={testimonial.avatar}
           alt={testimonial.name}
-          className="w-12 h-12 rounded-full object-cover"
+          className="w-10 h-10 rounded-full object-cover"
           loading="lazy"
         />
         <div>
@@ -41,16 +41,15 @@ const Testimonials = () => {
 
   return (
     <section id="testimonials" className="section-padding">
-      <div className="container mx-auto">
-        <div ref={ref} className={`text-center mb-16 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}>
-          <p className="text-primary font-medium tracking-[0.2em] uppercase text-sm mb-3">Testimonials</p>
-          <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Client <span className="text-gradient-gold">Reviews</span>
+      <div className="max-w-7xl mx-auto">
+        <div ref={ref} className={`text-center mb-14 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
+          <span className="section-label">Client Love</span>
+          <h2 className="section-title">
+            What Our <span className="text-gradient-gold">Clients Say</span>
           </h2>
-          <div className="w-16 h-0.5 bg-gradient-gold mx-auto" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonialsData.map((testimonial, index) => (
             <TestimonialCard key={testimonial.id} testimonial={testimonial} index={index} />
           ))}
