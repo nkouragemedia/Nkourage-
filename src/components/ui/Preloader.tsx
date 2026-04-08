@@ -1,40 +1,60 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 const Preloader = ({ onComplete }: { onComplete: () => void }) => {
   const [isVisible, setIsVisible] = useState(true);
+  const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(false);
-      setTimeout(onComplete, 500);
-    }, 2000);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+      videoRef.current.play();
+      
+      videoRef.current.onended = () => {
+        setIsVisible(false);
+        setTimeout(onComplete, 600);
+      };
+    }
 
-    return () => clearTimeout(timer);
-  }, [onComplete]);
+    // Fallback timeout in case video doesn't end
+    const fallbackTimer = setTimeout(() => {
+      if (isVisible) {
+        setIsVisible(false);
+        setTimeout(onComplete, 600);
+      }
+    }, 5000);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      if (videoRef.current) {
+        videoRef.current.onended = null;
+      }
+    };
+  }, [onComplete, isVisible]);
 
   if (!isVisible) {
     return (
-      <div className="fixed inset-0 z-[100] bg-background flex items-center justify-center transition-opacity duration-500 opacity-0 pointer-events-none">
-        <div className="text-center">
-          <h1 className="font-serif text-4xl font-bold">
-            <span className="text-gradient-gold">NK</span>ourage
-          </h1>
-        </div>
+      <div 
+        className="fixed inset-0 z-[9999] bg-black pointer-events-none"
+        style={{ transition: "opacity 0.6s ease", opacity: 0 }}
+      >
       </div>
     );
   }
 
   return (
-    <div className="fixed inset-0 z-[100] bg-background flex items-center justify-center transition-opacity duration-500">
-      <div className="text-center">
-        <h1 className="font-serif text-5xl md:text-6xl font-bold mb-4 animate-fade-in">
-          <span className="text-gradient-gold">NK</span>
-          <span className="text-foreground">ourage</span>
-        </h1>
-        <div className="w-32 h-0.5 bg-gradient-gold mx-auto animate-scale-in" style={{ animationDelay: "0.3s" }} />
-        <p className="text-muted-foreground text-sm mt-4 animate-fade-in" style={{ animationDelay: "0.5s" }}>
-          Creative Media Agency
-        </p>
+    <div className="fixed inset-0 z-[9999] bg-black flex justify-center items-center overflow-hidden">
+      <div className="w-full h-full flex justify-center items-center p-4">
+        <video
+          ref={videoRef}
+          className="max-w-full max-h-full w-auto h-auto object-contain md:scale-110"
+          muted
+          playsInline
+          webkit-playsinline
+          preload="auto"
+        >
+          <source src="/assets/preloader-video.mp4" type="video/mp4" />
+        </video>
       </div>
     </div>
   );

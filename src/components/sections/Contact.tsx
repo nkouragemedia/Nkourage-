@@ -1,7 +1,7 @@
 import { useState, FormEvent } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import emailjs from "@emailjs/browser";
-import { Send, Loader2, CheckCircle, AlertCircle, Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, Instagram, Linkedin, Twitter, Facebook } from "lucide-react";
 
 const SERVICE_OPTIONS = [
   "Brand Strategy & Positioning",
@@ -28,7 +28,8 @@ const Contact = () => {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e: FormEvent) => {
@@ -59,99 +60,99 @@ const Contact = () => {
     }
   };
 
-  const inputClasses = "w-full bg-surface-2 border border-border rounded-xl px-4 py-3.5 text-foreground text-sm placeholder:text-muted-foreground focus:border-primary/60 focus:outline-none focus:ring-1 focus:ring-primary/30 transition-all";
+  const inputClasses = "w-full bg-[#111] border border-white/10 rounded-[12px] px-5 py-4 text-white text-[0.95rem] placeholder:text-white/20 focus:border-[#C5A028] focus:outline-none transition-all duration-300 focus:shadow-[0_0_15px_rgba(197,160,40,0.1)]";
 
   return (
-    <section id="contact" className="section-padding bg-surface-1">
-      <div className="max-w-7xl mx-auto">
-        <div ref={ref} className={`transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+    <section id="contact" className="py-20 md:py-32 bg-[#0A0A0A]">
+      <div className="container mx-auto px-5 md:px-10">
+        <div ref={ref} className={`transition-all duration-1000 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"}`}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
             {/* Info */}
-            <div>
-              <span className="section-label">Get in Touch</span>
-              <h2 className="section-title mb-3">
-                Let's Create <span className="text-gradient-gold">Together</span>
+            <div className="contact-info">
+              <span className="text-[0.75rem] md:text-[0.85rem] uppercase tracking-[4px] font-bold text-[#C5A028] mb-6 inline-block relative">
+                Get in Touch
+                <span className="absolute -bottom-2 left-0 w-12 h-1 bg-[#C5A028]"></span>
+              </span>
+              <h2 className="text-[clamp(2rem,6vw,3.5rem)] font-extrabold mb-6 leading-[1.1] text-white tracking-tight">
+                Let's Create<br /><span className="text-[#C5A028]">Together</span>
               </h2>
-              <p className="text-muted-foreground text-sm mb-10">
-                Your Story. Our Strategy. Real Growth.
+              <p className="text-[#E8E2D8]/70 text-[1rem] md:text-[1.1rem] mb-12 max-w-md leading-relaxed">
+                Your Story. Our Strategy. Real Growth. We're ready to take your brand to the next level.
               </p>
 
-              <div className="space-y-6">
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                    <Phone className="text-primary" size={18} />
+              <div className="space-y-8 mb-12">
+                <div className="flex items-start gap-5 group">
+                  <div className="w-14 h-14 rounded-[16px] bg-[#C5A028]/10 flex items-center justify-center shrink-0 border border-[#C5A028]/20 transition-all duration-300 group-hover:bg-[#C5A028] group-hover:text-[#1A1A1A]">
+                    <Phone size={24} />
                   </div>
                   <div>
-                    <span className="text-xs text-muted-foreground block mb-0.5">Phone</span>
-                    <span className="text-foreground text-sm font-medium">+1 (123) 456-7890</span>
+                    <h4 className="text-[0.8rem] uppercase tracking-[2px] font-bold text-[#C5A028] mb-1">Phone</h4>
+                    <a href="tel:+11234567890" className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">+1 (123) 456-7890</a>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                    <Mail className="text-primary" size={18} />
+                <div className="flex items-start gap-5 group">
+                  <div className="w-14 h-14 rounded-[16px] bg-[#C5A028]/10 flex items-center justify-center shrink-0 border border-[#C5A028]/20 transition-all duration-300 group-hover:bg-[#C5A028] group-hover:text-[#1A1A1A]">
+                    <Mail size={24} />
                   </div>
                   <div>
-                    <span className="text-xs text-muted-foreground block mb-0.5">Email</span>
-                    <a href="mailto:info@nkouragemedia.com" className="text-foreground text-sm font-medium hover:text-primary transition-colors">
-                      info@nkouragemedia.com
-                    </a>
+                    <h4 className="text-[0.8rem] uppercase tracking-[2px] font-bold text-[#C5A028] mb-1">Email</h4>
+                    <a href="mailto:info@nkouragemedia.com" className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">info@nkouragemedia.com</a>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                    <MapPin className="text-primary" size={18} />
+                <div className="flex items-start gap-5 group">
+                  <div className="w-14 h-14 rounded-[16px] bg-[#C5A028]/10 flex items-center justify-center shrink-0 border border-[#C5A028]/20 transition-all duration-300 group-hover:bg-[#C5A028] group-hover:text-[#1A1A1A]">
+                    <MapPin size={24} />
                   </div>
                   <div>
-                    <span className="text-xs text-muted-foreground block mb-0.5">Address</span>
-                    <span className="text-foreground text-sm font-medium">123 Creative Street, Media District, NY 10001</span>
+                    <h4 className="text-[0.8rem] uppercase tracking-[2px] font-bold text-[#C5A028] mb-1">Address</h4>
+                    <p className="text-white text-[1.1rem] font-medium">123 Creative Street, Media District, NY 10001</p>
                   </div>
                 </div>
+              </div>
+
+              <div className="flex gap-5">
+                {[Instagram, Linkedin, Twitter, Facebook].map((Icon, i) => (
+                  <a key={i} href="#" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/60 hover:bg-[#C5A028] hover:text-[#1A1A1A] hover:border-[#C5A028] transition-all duration-300 transform hover:scale-110">
+                    <Icon size={20} />
+                  </a>
+                ))}
               </div>
             </div>
 
             {/* Form */}
-            <div>
-              <h3 className="font-bold text-foreground text-lg mb-6">Send a Message</h3>
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input type="text" name="name" placeholder="Full Name *" value={formData.name} onChange={handleChange} required maxLength={100} className={inputClasses} />
-                  <input type="email" name="email" placeholder="Email Address *" value={formData.email} onChange={handleChange} required maxLength={255} className={inputClasses} />
+            <div className="bg-[#111] p-8 md:p-12 rounded-[32px] border border-white/5 shadow-2xl relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#C5A028]/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+              <h3 className="text-[1.5rem] font-extrabold mb-8 text-white tracking-tight">Send a Message</h3>
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <input type="text" name="name" placeholder="Your Name" value={formData.name} onChange={handleChange} required className={inputClasses} />
+                  <input type="email" name="email" placeholder="Your Email" value={formData.email} onChange={handleChange} required className={inputClasses} />
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <input type="text" name="company" placeholder="Company Name" value={formData.company} onChange={handleChange} maxLength={100} className={inputClasses} />
-                  <select name="service" value={formData.service} onChange={handleChange} className={inputClasses}>
-                    <option value="">Select Service</option>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <input type="text" name="company" placeholder="Company Name" value={formData.company} onChange={handleChange} className={inputClasses} />
+                  <select name="service" value={formData.service} onChange={handleChange} required className={`${inputClasses} appearance-none cursor-pointer`}>
+                    <option value="" disabled>Select Service</option>
                     {SERVICE_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>{opt}</option>
                     ))}
                   </select>
                 </div>
-                <textarea name="message" placeholder="Your Message *" value={formData.message} onChange={handleChange} required maxLength={1000} rows={5} className={`${inputClasses} resize-none`} />
-
-                {status === "success" && (
-                  <div className="flex items-center gap-2 text-sm p-3 rounded-lg bg-primary/10 text-primary">
-                    <CheckCircle size={16} />
-                    Thank you! A confirmation email has been sent to your inbox.
-                  </div>
-                )}
-                {status === "error" && (
-                  <div className="flex items-center gap-2 text-sm p-3 rounded-lg bg-destructive/10 text-destructive">
-                    <AlertCircle size={16} />
-                    Something went wrong. Please try again.
-                  </div>
-                )}
+                <textarea name="message" placeholder="Tell us about your project" value={formData.message} onChange={handleChange} required rows={5} className={`${inputClasses} resize-none`} />
 
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="w-full px-8 py-4 bg-gradient-gold text-primary-foreground font-semibold rounded-xl hover:opacity-90 transition-all duration-300 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full px-10 py-5 text-[1rem] font-bold uppercase tracking-[2px] bg-[#C5A028] text-[#1A1A1A] rounded-[12px] transition-all duration-300 hover:bg-[#D4B45C] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 shadow-lg shadow-[#C5A028]/20"
                 >
-                  {status === "loading" ? (
-                    <><Loader2 size={18} className="animate-spin" /> Sending...</>
-                  ) : (
-                    <><Send size={18} /> Send Message</>
-                  )}
+                  {status === "loading" ? "Sending..." : "Send Message"}
                 </button>
+                
+                {status === "success" && (
+                  <p className="text-[#C5A028] font-bold text-center mt-6 animate-pulse">Thank you! Your message has been sent successfully.</p>
+                )}
+                {status === "error" && (
+                  <p className="text-red-500 font-bold text-center mt-6">Something went wrong. Please try again.</p>
+                )}
               </form>
             </div>
           </div>

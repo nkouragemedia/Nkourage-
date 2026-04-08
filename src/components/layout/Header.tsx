@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Menu, X } from "lucide-react";
 import { navigationLinks } from "@/data/navigationData";
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
 
@@ -34,69 +33,86 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+      id="header"
+      className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-300 ${
         isScrolled
-          ? "bg-background/95 backdrop-blur-xl border-b border-border/50 py-3"
-          : "bg-transparent py-5"
+          ? "bg-[#0A0A0A]/95 backdrop-blur-md py-3 border-b border-white/5 shadow-lg"
+          : "bg-transparent py-5 md:py-7"
       }`}
     >
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-5 md:px-8">
+      <div className="container mx-auto flex items-center justify-between px-5 md:px-10">
+        {/* LOGO */}
         <a
           href="#home"
           onClick={(e) => { e.preventDefault(); handleNavClick("#home"); }}
-          className="flex items-center gap-2"
+          className="flex items-center group"
         >
-          <div className="w-8 h-8 rounded-lg bg-gradient-gold flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-sm">N</span>
-          </div>
-          <span className={`font-bold transition-all duration-300 ${isScrolled ? "text-lg" : "text-xl"}`}>
-            <span className="text-gradient-gold">NKOURAGE</span>
-          </span>
+          <img 
+            src="/assets/logo-white.png" 
+            alt="NKOURAGE MEDIA" 
+            className={`transition-all duration-500 object-contain group-hover:scale-105 ${
+              isScrolled ? "h-[32px] md:h-[38px]" : "h-[40px] md:h-[52px]"
+            }`}
+          />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-7">
+        {/* NAVIGATION - DESKTOP */}
+        <nav className="hidden lg:flex items-center gap-10">
           {navigationLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-              className={`text-xs font-medium tracking-widest uppercase transition-colors duration-200 hover:text-primary ${
-                activeSection === link.href.replace("#", "") ? "text-primary" : "text-muted-foreground"
+              className={`text-[0.85rem] font-bold tracking-[2px] uppercase relative py-1 transition-all duration-300 hover:text-[#C5A028] ${
+                activeSection === link.href.replace("#", "") 
+                  ? "text-[#C5A028]" 
+                  : "text-white/80"
               }`}
             >
               {link.label}
+              <span className={`absolute bottom-0 left-0 h-[2px] bg-[#C5A028] transition-all duration-300 ${activeSection === link.href.replace("#", "") ? "w-full" : "w-0 group-hover:w-full"}`}></span>
             </a>
           ))}
         </nav>
 
+        {/* MOBILE MENU BUTTON */}
         <button
-          className="lg:hidden text-foreground p-2"
+          className="lg:hidden flex flex-col gap-[6px] p-2 bg-transparent border-none cursor-pointer z-[1001]"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle menu"
         >
-          {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          <span className={`block w-[28px] h-[2px] bg-white transition-all duration-300 origin-center ${isMobileMenuOpen ? "rotate-45 translate-y-[8px]" : ""}`}></span>
+          <span className={`block w-[28px] h-[2px] bg-white transition-all duration-300 ${isMobileMenuOpen ? "opacity-0 scale-0" : "opacity-100"}`}></span>
+          <span className={`block w-[28px] h-[2px] bg-white transition-all duration-300 origin-center ${isMobileMenuOpen ? "-rotate-45 -translate-y-[8px]" : ""}`}></span>
         </button>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu Overlay - Full Screen & Modern */}
       <div
-        className={`lg:hidden overflow-hidden transition-all duration-400 ${
-          isMobileMenuOpen ? "max-h-[400px] border-b border-border/50" : "max-h-0"
-        } bg-background/98 backdrop-blur-xl`}
+        className={`fixed inset-0 w-full h-screen bg-[#0A0A0A] z-[999] flex flex-col items-center justify-center transition-all duration-500 lg:hidden ${
+          isMobileMenuOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"
+        }`}
       >
-        <nav className="max-w-7xl mx-auto px-5 py-4 flex flex-col gap-1">
-          {navigationLinks.map((link) => (
+        <nav className="flex flex-col gap-8 text-center">
+          {navigationLinks.map((link, i) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => { e.preventDefault(); handleNavClick(link.href); }}
-              className={`text-xs font-medium tracking-widest uppercase py-3 px-3 rounded-lg transition-all hover:bg-secondary hover:text-primary ${
-                activeSection === link.href.replace("#", "") ? "text-primary bg-secondary" : "text-muted-foreground"
+              className={`text-[1.5rem] font-bold tracking-[3px] uppercase transition-all duration-300 hover:text-[#C5A028] ${
+                activeSection === link.href.replace("#", "") ? "text-[#C5A028] scale-110" : "text-white"
               }`}
+              style={{ 
+                transitionDelay: isMobileMenuOpen ? `${i * 100}ms` : '0ms',
+                transform: isMobileMenuOpen ? 'translateY(0)' : 'translateY(20px)'
+              }}
             >
               {link.label}
             </a>
           ))}
+          <div className="mt-8 pt-8 border-t border-white/10 w-full max-w-[200px] flex justify-center gap-6">
+            {/* Social Icons could go here */}
+          </div>
         </nav>
       </div>
     </header>

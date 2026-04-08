@@ -19,79 +19,84 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-surface-1 border-t border-border">
-      <div className="max-w-7xl mx-auto py-16 px-5 md:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+    <footer className="bg-[#050505] pt-24 pb-12 border-t border-white/5">
+      <div className="container mx-auto px-5 md:px-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16 mb-20">
           {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-7 h-7 rounded-lg bg-gradient-gold flex items-center justify-center">
-                <span className="text-primary-foreground font-bold text-xs">N</span>
-              </div>
-              <span className="font-bold text-lg text-gradient-gold">NKOURAGE</span>
-            </div>
-            <p className="text-muted-foreground text-sm">
-              Encouraging Brands to Be Iconic.
+          <div className="footer-brand flex flex-col items-center sm:items-start text-center sm:text-left">
+            <img 
+              src="/assets/logo-white.png" 
+              alt="NKOURAGE MEDIA" 
+              className="h-10 md:h-12 w-auto mb-6 transform hover:scale-105 transition-transform duration-300"
+              onError={(e) => (e.currentTarget.style.display = 'none')}
+            />
+            <p className="text-[#E8E2D8]/50 text-[0.95rem] leading-relaxed max-w-[240px]">
+              Encouraging Brands to Be Iconic. Through cinematic storytelling and digital excellence.
             </p>
           </div>
 
           {/* Explore */}
-          <div>
-            <h4 className="font-semibold text-foreground text-sm mb-4">Explore</h4>
-            <nav className="flex flex-col gap-2.5">
+          <div className="footer-column text-center sm:text-left">
+            <h4 className="text-[#C5A028] font-bold text-[0.9rem] uppercase tracking-[3px] mb-8">Explore</h4>
+            <ul className="flex flex-col gap-4">
               {exploreLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={(e) => { e.preventDefault(); scrollToSection(link.href.replace("#", "")); }}
-                  className="text-muted-foreground text-sm hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </a>
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => { e.preventDefault(); scrollToSection(link.href.replace("#", "")); }}
+                    className="text-white/60 text-[1rem] hover:text-[#C5A028] transition-all duration-300 inline-block hover:translate-x-1"
+                  >
+                    {link.label}
+                  </a>
+                </li>
               ))}
-            </nav>
+            </ul>
           </div>
 
           {/* Connect */}
-          <div>
-            <h4 className="font-semibold text-foreground text-sm mb-4">Connect</h4>
-            <nav className="flex flex-col gap-2.5">
+          <div className="footer-column text-center sm:text-left">
+            <h4 className="text-[#C5A028] font-bold text-[0.9rem] uppercase tracking-[3px] mb-8">Connect</h4>
+            <ul className="flex flex-col gap-4">
               {connectLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => {
-                    if (link.href.startsWith("#") && link.href !== "#") {
-                      e.preventDefault();
-                      scrollToSection(link.href.replace("#", ""));
-                    }
-                  }}
-                  className="text-muted-foreground text-sm hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </a>
+                <li key={link.label}>
+                  <a
+                    href={link.href}
+                    onClick={(e) => {
+                      if (link.href.startsWith("#") && link.href !== "#") {
+                        e.preventDefault();
+                        scrollToSection(link.href.replace("#", ""));
+                      }
+                    }}
+                    className="text-white/60 text-[1rem] hover:text-[#C5A028] transition-all duration-300 inline-block hover:translate-x-1"
+                  >
+                    {link.label}
+                  </a>
+                </li>
               ))}
-            </nav>
+            </ul>
           </div>
 
-          {/* Mantra */}
-          <div>
-            <h4 className="font-semibold text-foreground text-sm mb-4">Our Mantra</h4>
-            <div className="space-y-2.5">
+          {/* Our Mantra */}
+          <div className="footer-column text-center sm:text-left">
+            <h4 className="text-[#C5A028] font-bold text-[0.9rem] uppercase tracking-[3px] mb-8">Our Mantra</h4>
+            <ul className="flex flex-col gap-5">
               {mantras.map((m) => (
-                <p key={m} className="text-muted-foreground text-sm">{m}</p>
+                <li key={m} className="text-white/40 text-[0.9rem] leading-relaxed italic">"{m}"</li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border text-center space-y-1">
-          <p className="text-muted-foreground text-xs">
-            © {new Date().getFullYear()} NKOURAGE MEDIA. All rights reserved. Made with passion.
+        <div className="pt-10 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-white/30 text-[0.85rem] text-center md:text-left">
+            &copy; {new Date().getFullYear()} NKOURAGE MEDIA. All rights reserved. <br className="md:hidden" />
+            Designed with <span className="text-[#C5A028]">Passion</span> for Excellence.
           </p>
-          <p className="text-muted-foreground/60 text-xs">
-            From Prime-Time Stories to Digital Success.
-          </p>
+          <div className="flex gap-6 items-center">
+             <p className="text-[#C5A028] text-[0.85rem] font-bold tracking-[1px] uppercase hidden sm:block">
+               Seen. Heard. Remembered.
+             </p>
+          </div>
         </div>
       </div>
     </footer>
