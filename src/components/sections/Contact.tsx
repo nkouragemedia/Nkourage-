@@ -1,7 +1,7 @@
-import { useState, FormEvent } from "react";
+import { useState, FormEvent, useEffect } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import emailjs from "@emailjs/browser";
-import { Phone, Mail, MapPin, Instagram, Linkedin, Twitter, Facebook, X } from "lucide-react";
+import { Phone, Mail, MapPin, Instagram, Linkedin, Twitter, Facebook, X, Navigation, Minimize2, Maximize2 } from "lucide-react";
 
 const SERVICE_OPTIONS = [
   "Brand Strategy & Positioning",
@@ -16,6 +16,14 @@ const EMAILJS_PUBLIC_KEY = "iJJksQhzNq0DqHqzp";
 const EMAILJS_SERVICE_ID = "NKourage1234";
 const EMAILJS_TEMPLATE_ID = "template_ivcdfjl";
 
+// Location coordinates
+const LOCATION = {
+  lat: 19.1535835,
+  lng: 72.8314088,
+  address: "Goregoan -400104, Mumbai, Maharashtra",
+  fullAddress: "Goregaon, Mumbai, Maharashtra 400104, India"
+};
+
 const Contact = () => {
   const { ref, isVisible } = useScrollAnimation();
   const [formData, setFormData] = useState({
@@ -27,6 +35,17 @@ const Contact = () => {
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [showMap, setShowMap] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -69,9 +88,56 @@ const Contact = () => {
   const closeMap = () => {
     setShowMap(false);
     document.body.style.overflow = "unset";
+    setIsFullscreen(false);
   };
 
+  const toggleFullscreen = () => {
+    setIsFullscreen(!isFullscreen);
+  };
+
+  const getDirections = () => {
+    const url = `https://www.google.com/maps/dir/?api=1&destination=${LOCATION.lat},${LOCATION.lng}&destination_place_id=${encodeURIComponent(LOCATION.fullAddress)}`;
+    window.open(url, '_blank');
+  };
+
+  const openInGoogleMaps = () => {
+    if (isMobile) {
+      // For mobile, use Google Maps app
+      window.open(`https://www.google.com/maps/search/?api=1&query=${LOCATION.lat},${LOCATION.lng}`, '_blank');
+    } else {
+      // For desktop, use Google Maps web
+      window.open(`https://www.google.com/maps/place/${encodeURIComponent(LOCATION.fullAddress)}/@${LOCATION.lat},${LOCATION.lng},15z`, '_blank');
+    }
+  };
+
+  const handleKeyDown = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' && showMap) {
+      closeMap();
+    }
+  };
+
+  useEffect(() => {
+    if (showMap) {
+      document.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.removeEventListener('keydown', handleKeyDown);
+    }
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [showMap]);
+
   const inputClasses = "w-full bg-[#111] border border-white/10 rounded-[12px] px-5 py-4 text-white text-[0.95rem] placeholder:text-white/20 focus:border-[#C5A028] focus:outline-none transition-all duration-300 focus:shadow-[0_0_15px_rgba(197,160,40,0.1)]";
+
+  // Generate Google Maps embed URL with dynamic parameters
+  const getMapEmbedUrl = () => {
+    const baseUrl = "https://www.google.com/maps/embed/v1/place";
+    const params = new URLSearchParams({
+      key: "AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8",
+      q: `${LOCATION.lat},${LOCATION.lng}`,
+      zoom: "15",
+      maptype: "roadmap",
+    });
+    return `${baseUrl}?${params.toString()}`;
+  };
 
   return (
     <section id="contact" className="py-20 md:py-32 bg-[#0A0A0A]">
@@ -117,7 +183,7 @@ const Contact = () => {
                   <div>
                     <h4 className="text-[0.8rem] uppercase tracking-[2px] font-bold text-[#C5A028] mb-1">Address</h4>
                     <p className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">
-                      Goregoan -400104, Mumbai, Maharashtra
+                      {LOCATION.address}
                     </p>
                   </div>
                 </div>
@@ -175,31 +241,56 @@ const Contact = () => {
       {/* Map Modal */}
       {showMap && (
         <div 
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fadeIn"
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-2 md:p-4 animate-fadeIn ${
+            isFullscreen ? 'p-0' : ''
+          }`}
           onClick={closeMap}
         >
           <div 
-            className="relative w-full max-w-4xl bg-[#111] rounded-[32px] overflow-hidden border border-white/10 shadow-2xl"
+            className={`relative w-full bg-[#111] overflow-hidden border border-white/10 shadow-2xl transition-all duration-500 ${
+              isFullscreen 
+                ? 'h-screen w-screen rounded-none' 
+                : 'max-w-4xl rounded-[32px]'
+            }`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-6 border-b border-white/10">
-              <div>
-                <h3 className="text-white text-xl font-bold">Our Location</h3>
-                <p className="text-white/60 text-sm">Goregoan -400104, Mumbai, Maharashtra</p>
+            <div className={`flex items-center justify-between ${
+              isFullscreen ? 'p-4 md:p-6' : 'p-6'
+            } border-b border-white/10 bg-[#0A0A0A]`}>
+              <div className="flex-1 min-w-0">
+                <h3 className="text-white text-lg md:text-xl font-bold truncate">Our Location</h3>
+                <p className="text-white/60 text-xs md:text-sm truncate">{LOCATION.address}</p>
               </div>
-              <button 
-                onClick={closeMap}
-                className="w-10 h-10 rounded-full bg-white/5 hover:bg-[#C5A028] text-white hover:text-[#1A1A1A] transition-all duration-300 flex items-center justify-center"
-              >
-                <X size={20} />
-              </button>
+              <div className="flex items-center gap-2 ml-4">
+                {/* Fullscreen Toggle Button */}
+                <button 
+                  onClick={toggleFullscreen}
+                  className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/5 hover:bg-[#C5A028] text-white hover:text-[#1A1A1A] transition-all duration-300 flex items-center justify-center flex-shrink-0"
+                  aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+                >
+                  {isFullscreen ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
+                </button>
+                
+                {/* Close Button */}
+                <button 
+                  onClick={closeMap}
+                  className="w-9 h-9 md:w-10 md:h-10 rounded-full bg-white/5 hover:bg-red-500 text-white hover:text-white transition-all duration-300 flex items-center justify-center flex-shrink-0"
+                  aria-label="Close map"
+                >
+                  <X size={18} />
+                </button>
+              </div>
             </div>
 
             {/* Map Container */}
-            <div className="relative w-full" style={{ height: "500px" }}>
+            <div className={`relative w-full ${
+              isFullscreen 
+                ? 'h-[calc(100vh-180px)]' 
+                : 'h-[300px] sm:h-[400px] md:h-[500px]'
+            }`}>
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d30138.39300749752!2d72.83140875!3d19.1535835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDA5JzEyLjkiTiA3MsKwNDknNTMuMCJF!5e0!3m2!1sen!2sin!4v1700000000000"
+                src={getMapEmbedUrl()}
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -207,6 +298,7 @@ const Contact = () => {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="NKourage Media Location"
+                className="bg-[#1A1A1A]"
               ></iframe>
 
               {/* Overlay gradient at bottom */}
@@ -214,22 +306,42 @@ const Contact = () => {
             </div>
 
             {/* Action Buttons */}
-            <div className="p-6 flex flex-col sm:flex-row gap-4 justify-center bg-[#0A0A0A]">
-              <a
-                href="https://www.google.com/maps/dir//Goregaon,+Mumbai,+Maharashtra+400104/@19.1535835,72.8314088,14z"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex-1 px-6 py-3 bg-[#C5A028] text-[#1A1A1A] font-bold rounded-[12px] hover:bg-[#D4B45C] transition-all duration-300 text-center flex items-center justify-center gap-2"
-              >
-                <MapPin size={18} />
-                Get Directions
-              </a>
-              <button
-                onClick={closeMap}
-                className="flex-1 px-6 py-3 border border-white/20 text-white font-bold rounded-[12px] hover:bg-white/5 transition-all duration-300"
-              >
-                Close
-              </button>
+            <div className={`${
+              isFullscreen ? 'p-4 md:p-6' : 'p-6'
+            } bg-[#0A0A0A] border-t border-white/10`}>
+              <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
+                {/* Get Directions Button */}
+                <button
+                  onClick={getDirections}
+                  className="flex-1 px-4 md:px-6 py-3 md:py-3.5 bg-[#C5A028] text-[#1A1A1A] font-bold rounded-[12px] hover:bg-[#D4B45C] transition-all duration-300 flex items-center justify-center gap-2 text-sm md:text-base group"
+                >
+                  <Navigation size={18} className="group-hover:rotate-45 transition-transform duration-300" />
+                  <span>Get Directions</span>
+                </button>
+
+                {/* Open in Google Maps Button */}
+                <button
+                  onClick={openInGoogleMaps}
+                  className="flex-1 px-4 md:px-6 py-3 md:py-3.5 border border-white/20 text-white font-bold rounded-[12px] hover:bg-white/10 transition-all duration-300 flex items-center justify-center gap-2 text-sm md:text-base"
+                >
+                  <MapPin size={18} />
+                  <span>{isMobile ? 'Open in Maps' : 'Open in Google Maps'}</span>
+                </button>
+
+                {/* Close Button (Mobile friendly) */}
+                <button
+                  onClick={closeMap}
+                  className="sm:hidden px-4 py-3 border border-white/20 text-white font-bold rounded-[12px] hover:bg-white/5 transition-all duration-300 flex items-center justify-center gap-2 text-sm"
+                >
+                  <X size={18} />
+                  <span>Close</span>
+                </button>
+              </div>
+
+              {/* Keyboard shortcut hint */}
+              <div className="hidden sm:block text-center mt-3 text-white/30 text-xs">
+                Press <kbd className="px-2 py-1 bg-white/5 rounded border border-white/10 text-white/50">ESC</kbd> to close
+              </div>
             </div>
           </div>
         </div>
@@ -248,6 +360,25 @@ const Contact = () => {
         }
         .animate-fadeIn {
           animation: fadeIn 0.3s ease-out forwards;
+        }
+        
+        /* Custom scrollbar for modal */
+        .fixed.inset-0::-webkit-scrollbar {
+          width: 6px;
+        }
+        .fixed.inset-0::-webkit-scrollbar-track {
+          background: transparent;
+        }
+        .fixed.inset-0::-webkit-scrollbar-thumb {
+          background: #C5A028;
+          border-radius: 3px;
+        }
+        
+        /* Responsive improvements */
+        @media (max-width: 640px) {
+          .animate-fadeIn {
+            animation: fadeIn 0.2s ease-out forwards;
+          }
         }
       `}</style>
     </section>
