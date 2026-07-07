@@ -87,7 +87,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="text-[0.8rem] uppercase tracking-[2px] font-bold text-[#C5A028] mb-1">Phone</h4>
-                    <a href="tel:+11234567890" className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">+1 (123) 456-7890</a>
+                    <a href="tel:+917021916316" className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">+91 7021916316</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-5 group">
@@ -96,7 +96,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <h4 className="text-[0.8rem] uppercase tracking-[2px] font-bold text-[#C5A028] mb-1">Email</h4>
-                    <a href="mailto:info@nkouragemedia.com" className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">info@nkouragemedia.com</a>
+                    <a href="mailto:nkouragemedia@gmail.com" className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">nkouragemedia@gmail.com</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-5 group">
