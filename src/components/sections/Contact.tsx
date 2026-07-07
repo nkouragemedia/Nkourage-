@@ -1,7 +1,7 @@
 import { useState, FormEvent } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import emailjs from "@emailjs/browser";
-import { Phone, Mail, MapPin, Instagram, Linkedin, Twitter, Facebook } from "lucide-react";
+import { Phone, Mail, MapPin, Instagram, Linkedin, Twitter, Facebook, X } from "lucide-react";
 
 const SERVICE_OPTIONS = [
   "Brand Strategy & Positioning",
@@ -26,6 +26,7 @@ const Contact = () => {
     message: "",
   });
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [showMap, setShowMap] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
@@ -58,6 +59,16 @@ const Contact = () => {
       setStatus("error");
       setTimeout(() => setStatus("idle"), 5000);
     }
+  };
+
+  const handleLocationClick = () => {
+    setShowMap(true);
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeMap = () => {
+    setShowMap(false);
+    document.body.style.overflow = "unset";
   };
 
   const inputClasses = "w-full bg-[#111] border border-white/10 rounded-[12px] px-5 py-4 text-white text-[0.95rem] placeholder:text-white/20 focus:border-[#C5A028] focus:outline-none transition-all duration-300 focus:shadow-[0_0_15px_rgba(197,160,40,0.1)]";
@@ -99,13 +110,15 @@ const Contact = () => {
                     <a href="mailto:nkouragemedia@gmail.com" className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">nkouragemedia@gmail.com</a>
                   </div>
                 </div>
-                <div className="flex items-start gap-5 group">
+                <div className="flex items-start gap-5 group cursor-pointer" onClick={handleLocationClick}>
                   <div className="w-14 h-14 rounded-[16px] bg-[#C5A028]/10 flex items-center justify-center shrink-0 border border-[#C5A028]/20 transition-all duration-300 group-hover:bg-[#C5A028] group-hover:text-[#1A1A1A]">
                     <MapPin size={24} />
                   </div>
                   <div>
                     <h4 className="text-[0.8rem] uppercase tracking-[2px] font-bold text-[#C5A028] mb-1">Address</h4>
-                    <p className="text-white text-[1.1rem] font-medium">Goregoan -400104, Mumbai, Maharashtra</p>
+                    <p className="text-white text-[1.1rem] font-medium hover:text-[#C5A028] transition-colors">
+                      Goregoan -400104, Mumbai, Maharashtra
+                    </p>
                   </div>
                 </div>
               </div>
@@ -158,6 +171,85 @@ const Contact = () => {
           </div>
         </div>
       </div>
+
+      {/* Map Modal */}
+      {showMap && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 animate-fadeIn"
+          onClick={closeMap}
+        >
+          <div 
+            className="relative w-full max-w-4xl bg-[#111] rounded-[32px] overflow-hidden border border-white/10 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Modal Header */}
+            <div className="flex items-center justify-between p-6 border-b border-white/10">
+              <div>
+                <h3 className="text-white text-xl font-bold">Our Location</h3>
+                <p className="text-white/60 text-sm">Goregoan -400104, Mumbai, Maharashtra</p>
+              </div>
+              <button 
+                onClick={closeMap}
+                className="w-10 h-10 rounded-full bg-white/5 hover:bg-[#C5A028] text-white hover:text-[#1A1A1A] transition-all duration-300 flex items-center justify-center"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            {/* Map Container */}
+            <div className="relative w-full" style={{ height: "500px" }}>
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d30138.39300749752!2d72.83140875!3d19.1535835!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMTnCsDA5JzEyLjkiTiA3MsKwNDknNTMuMCJF!5e0!3m2!1sen!2sin!4v1700000000000"
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title="NKourage Media Location"
+              ></iframe>
+
+              {/* Overlay gradient at bottom */}
+              <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-black/50 to-transparent pointer-events-none"></div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="p-6 flex flex-col sm:flex-row gap-4 justify-center bg-[#0A0A0A]">
+              <a
+                href="https://www.google.com/maps/dir//Goregaon,+Mumbai,+Maharashtra+400104/@19.1535835,72.8314088,14z"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 px-6 py-3 bg-[#C5A028] text-[#1A1A1A] font-bold rounded-[12px] hover:bg-[#D4B45C] transition-all duration-300 text-center flex items-center justify-center gap-2"
+              >
+                <MapPin size={18} />
+                Get Directions
+              </a>
+              <button
+                onClick={closeMap}
+                className="flex-1 px-6 py-3 border border-white/20 text-white font-bold rounded-[12px] hover:bg-white/5 transition-all duration-300"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <style>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+            transform: scale(0.95);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+        .animate-fadeIn {
+          animation: fadeIn 0.3s ease-out forwards;
+        }
+      `}</style>
     </section>
   );
 };
