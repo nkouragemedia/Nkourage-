@@ -1,7 +1,7 @@
 export const testimonialsData = [
   {
     id: 1,
-    name: "Dipika Gangurde",
+    name: "xyz",
     role: "Marketing Director, Global Brands Inc.",
     text: "NKOURAGE MEDIA exceeded our expectations. Their creativity, professionalism, and attention to detail resulted in a campaign that surpassed our objectives.",
     avatar:
@@ -17,7 +17,7 @@ export const testimonialsData = [
   },
   {
     id: 3,
-    name: "Abhisekh Pandey",
+    name: "xyz",
     role: "Chief Technology Officer (CTO), NKOURAGE MEDIA",
     text: "Working with NKOURAGE MEDIA was a game-changer. Their strategic approach and technical expertise helped us deliver scalable digital solutions while significantly improving client engagement.",
     avatar:
