@@ -27,7 +27,7 @@ const Hero = () => {
             playsInline
             poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='100%25' height='100%25' fill='%23000000'/%3E%3C/svg%3E"
           >
-            <source src="/assets/Nkourage Logo For website_01.mp4" type="video/mp4" />
+            <source src="/assets/hero-video.mp4" type="video/mp4" />
           </video>
         </div>
         

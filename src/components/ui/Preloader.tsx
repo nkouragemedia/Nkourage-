@@ -53,7 +53,7 @@ const Preloader = ({ onComplete }: { onComplete: () => void }) => {
           webkit-playsinline
           preload="auto"
         >
-          <source src="/assets/preloader-video.mp4" type="video/mp4" />
+          <source src="/assets/Nkourage Logo For website_01.mp4" type="video/mp4" />
         </video>
       </div>
     </div>
