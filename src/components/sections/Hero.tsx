@@ -9,7 +9,7 @@ const Hero = () => {
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveWord((prev) => (prev + 1) % words.length);
-    }, 3000); // 3 seconds per word
+    }, 3000);
     return () => clearInterval(interval);
   }, []);
 
@@ -27,7 +27,7 @@ const Hero = () => {
             playsInline
             poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='100%25' height='100%25' fill='%23000000'/%3E%3C/svg%3E"
           >
-            <source src="/assets/hero-video.mp4" type="video/mp4" />
+            <source src="/assets/Nkourage Logo For website_01.mp4" type="video/mp4" />
           </video>
         </div>
         
@@ -57,7 +57,7 @@ const Hero = () => {
           </h1>
           
           <p className="text-[1rem] md:text-[1.2rem] max-w-[800px] mx-auto mb-8 text-[#E8E2D8] leading-relaxed">
-            We don’t just market brands. We build stories that move people and strategies that scale them.
+            We don't just market brands. We build stories that move people and strategies that scale them.
           </p>
 
           <div className="mb-12 space-y-6">
