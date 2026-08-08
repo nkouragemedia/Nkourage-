@@ -29,7 +29,7 @@ const Index = () => {
       <div className={isLoading ? "opacity-0" : "opacity-100 transition-opacity duration-500"}>
         <Header />
         <main>
-          <Hero />
+          <Hero isActive={!isLoading} />
           <BrandCore />
           <About />
           <Philosophy />

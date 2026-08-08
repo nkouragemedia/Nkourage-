@@ -2,48 +2,63 @@ import { useState, useEffect, useRef } from "react";
 
 const Preloader = ({ onComplete }: { onComplete: () => void }) => {
   const [isVisible, setIsVisible] = useState(true);
+  const [isFading, setIsFading] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.pause();
-      videoRef.current.currentTime = 0;
-      videoRef.current.play();
+    const video = videoRef.current;
+    
+    if (video) {
+      video.currentTime = 0;
       
-      videoRef.current.onended = () => {
-        setIsVisible(false);
-        setTimeout(onComplete, 600);
+      // Attempt to play with error handling
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(error => {
+          console.log("Preloader video autoplay prevented:", error);
+          // Fallback: play on user interaction if needed
+        });
+      }
+      
+      video.onended = () => {
+        setIsFading(true);
+        setTimeout(() => {
+          setIsVisible(false);
+          onComplete();
+        }, 600);
       };
     }
 
-    // Fallback timeout in case video doesn't end
+    // Fallback timeout
     const fallbackTimer = setTimeout(() => {
       if (isVisible) {
-        setIsVisible(false);
-        setTimeout(onComplete, 600);
+        setIsFading(true);
+        setTimeout(() => {
+          setIsVisible(false);
+          onComplete();
+        }, 600);
       }
-    }, 5000);
+    }, 8000); // Increased to 8 seconds for 7sec video + buffer
 
     return () => {
       clearTimeout(fallbackTimer);
-      if (videoRef.current) {
-        videoRef.current.onended = null;
+      if (video) {
+        video.onended = null;
+        video.pause();
       }
     };
-  }, [onComplete, isVisible]);
+  }, [onComplete]);
 
   if (!isVisible) {
-    return (
-      <div 
-        className="fixed inset-0 z-[9999] bg-black pointer-events-none"
-        style={{ transition: "opacity 0.6s ease", opacity: 0 }}
-      >
-      </div>
-    );
+    return null; // Completely remove from DOM
   }
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black flex justify-center items-center overflow-hidden">
+    <div 
+      className={`fixed inset-0 z-[9999] bg-black flex justify-center items-center overflow-hidden transition-opacity duration-600 ${
+        isFading ? 'opacity-0' : 'opacity-100'
+      }`}
+    >
       <div className="w-full h-full flex justify-center items-center p-4">
         <video
           ref={videoRef}

@@ -1,10 +1,90 @@
 import { useSmoothScroll } from "@/hooks/useSmoothScroll";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 
-const Hero = () => {
+interface HeroProps {
+  isActive?: boolean;
+}
+
+const Hero = ({ isActive = true }: HeroProps) => {
   const { scrollToSection } = useSmoothScroll();
   const [activeWord, setActiveWord] = useState(0);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const words = ["Seen.", "Heard.", "Remembered."];
+  const cacheBuster = Date.now();
+
+  const resetAndPlayVideo = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    try {
+      video.pause();
+      video.currentTime = 0;
+      video.load();
+
+      const handleCanPlay = () => {
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch((error) => {
+            console.log("Hero video autoplay prevented:", error);
+          });
+        }
+        video.removeEventListener("canplay", handleCanPlay);
+      };
+
+      video.addEventListener("canplay", handleCanPlay);
+
+      const handleSeeked = () => {
+        if (video.paused) {
+          const playPromise = video.play();
+          if (playPromise !== undefined) {
+            playPromise.catch((error) => {
+              console.log("Hero video play on seeked prevented:", error);
+            });
+          }
+        }
+        video.removeEventListener("seeked", handleSeeked);
+      };
+
+      video.addEventListener("seeked", handleSeeked);
+    } catch (error) {
+      console.log("Hero video reset error:", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (isActive) {
+      resetAndPlayVideo();
+    }
+  }, [isActive, resetAndPlayVideo]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const handleLoadedMetadata = () => {
+      video.currentTime = 0;
+    };
+
+    const handleEnded = () => {
+      try {
+        video.currentTime = 0;
+        const playPromise = video.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {});
+        }
+      } catch (error) {
+        console.log("Hero video loop error:", error);
+      }
+    };
+
+    video.addEventListener("loadedmetadata", handleLoadedMetadata);
+    video.addEventListener("ended", handleEnded);
+
+    return () => {
+      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      video.removeEventListener("ended", handleEnded);
+    };
+  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -19,15 +99,22 @@ const Hero = () => {
       <div className="w-full relative bg-black overflow-hidden flex items-center justify-center">
         {/* Responsive aspect ratio for video container */}
         <div className="w-full aspect-video md:aspect-auto md:h-screen">
-          <video 
+          <video
+            ref={videoRef}
             className="w-full h-full object-cover md:object-contain"
-            autoPlay 
-            muted 
-            loop 
+            muted
+            loop
             playsInline
+            webkit-playsinline="true"
+            x5-playsinline="true"
+            x5-video-player-type="h5-page"
+            x5-video-player-fullscreen="false"
+            preload="auto"
+            disablePictureInPicture
+            controlsList="nodownload noplaybackrate noremoteplayback"
             poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 9'%3E%3Crect width='100%25' height='100%25' fill='%23000000'/%3E%3C/svg%3E"
           >
-            <source src="/assets/hero-video.mp4" type="video/mp4" />
+            <source src={`/assets/hero-video.mp4?v=${cacheBuster}`} type="video/mp4" />
           </video>
         </div>
         
