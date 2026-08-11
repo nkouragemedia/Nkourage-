@@ -13,12 +13,24 @@ const BrandLogos = () => {
       name: "Bosch",
     },
     {
+      src: "/assets/Brand Logos/NewLogs/ErosNow.png",
+      name: "Eros Now",
+    },
+    {
       src: "/assets/Brand Logos/NewLogs/Jeep Logo.png",
       name: "Jeep",
     },
     {
+      src: "/assets/Brand Logos/NewLogs/Jolly-Rancher-Logo.png",
+      name: "Jolly Rancher",
+    },
+    {
       src: "/assets/Brand Logos/NewLogs/Kia Logo.png",
       name: "Kia",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/Lenovo-Logo.png",
+      name: "Lenovo",
     },
     {
       src: "/assets/Brand Logos/NewLogs/Lodha Logo.png",
@@ -27,6 +39,38 @@ const BrandLogos = () => {
     {
       src: "/assets/Brand Logos/NewLogs/Myglamm Logo.png",
       name: "Myglamm",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/OnePlus-Logo.png",
+      name: "OnePlus",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/Spotify_logo_with_text.svg.png",
+      name: "Spotify",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/Swiggy-Logo.png",
+      name: "Swiggy",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/Vivo_logo_2019.svg.png",
+      name: "Vivo",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/Wacoal_logo.svg.png",
+      name: "Wacoal",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/Whitehat-Jr.-Logo.png",
+      name: "Whitehat Jr",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/Zomato_Logo.svg.png",
+      name: "Zomato",
+    },
+    {
+      src: "/assets/Brand Logos/NewLogs/enamorLoader.png",
+      name: "Enamor",
     },
   ];
 
