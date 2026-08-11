@@ -96,7 +96,7 @@ export default {
       animation: {
         "scroll-left": "scroll-left 20s linear infinite",
         "scroll-right": "scroll-right 30s linear infinite",
-        "scroll-left-slow": "scroll-left-slow 25s linear infinite",
+        "scroll-left-slow": "scroll-left-slow 32s linear infinite",
         "scroll-right-slow": "scroll-right-slow 32s linear infinite",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
